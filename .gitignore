@@ -1,0 +1,10 @@
+# Keil build output
+FallDetect_F407/Objects/
+FallDetect_F407/Listings/
+*.axf
+*.hex
+*.zip
+*.log
+
+# VS Code logs
+.vscode/*.log
