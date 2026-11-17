@@ -1,0 +1,27 @@
+{
+    "explorer.compactFolders": true,
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.expand": false,
+    "explorer.fileNesting.patterns": {
+        "*.c": "${capture}.h",
+        "*.uvprojx": "${capture}.uvoptx",
+        "*.md": "${capture}.*.md"
+    },
+    "files.exclude": {
+        "**/Objects": true,
+        "**/Listings": true,
+        "**/*.uvguix.*": true,
+        "**/*.log": true
+    },
+    "search.exclude": {
+        "**/Objects": true,
+        "**/Listings": true,
+        "**/Drivers": true,
+        "**/物理资料": true,
+        "**/_archive": true
+    },
+    "files.watcherExclude": {
+        "**/Objects/**": true,
+        "**/Listings/**": true
+    }
+}

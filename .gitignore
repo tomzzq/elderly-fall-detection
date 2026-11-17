@@ -8,3 +8,8 @@ FallDetect_F407/Listings/
 
 # VS Code logs
 .vscode/*.log
+
+# 资料与归档（体积大，不进代码仓库）
+物理资料/
+_archive/
+*.recovered
