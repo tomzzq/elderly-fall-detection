@@ -1,0 +1,42 @@
+﻿{
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: Launch ST-Link GDB Server",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}",
+            "preBuild": "${command:st-stm32-ide-debug-launch.build}",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${command:st-stm32-ide-debug-launch.get-projects-binary-from-context1}"
+                }
+            ]
+        },
+
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: STM32 Launch STLink GDB Server",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}/FallDetect_F407",
+            "preBuild": "",
+            "preLaunchTask": "Keil: 缂栬瘧",
+            "program": "${workspaceFolder}/FallDetect_F407/Objects/FallDetect.axf",
+            "deviceName": "STM32F407ZGTx",
+            "deviceCore": "Cortex-M4",
+            "runEntry": "main",
+            "serverInterface": "SWD",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/FallDetect_F407/Objects/FallDetect.axf",
+                    "symbolFileName": "${workspaceFolder}/FallDetect_F407/Objects/FallDetect.axf"
+                }
+            ]
+        }
+    ]
+}
+
