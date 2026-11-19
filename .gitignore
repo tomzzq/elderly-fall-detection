@@ -1,0 +1,25 @@
+# Keil / MDK build outputs
+Objects/
+Listings/
+DebugConfig/
+*.uvguix.*
+*.dep
+*.htm
+*.lnp
+*.sct
+*.bak
+*.iex
+*.map
+
+# Build logs
+build_output.log
+build.log
+
+# VS Code
+.vscode/ipch/
+.vscode/*.log
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

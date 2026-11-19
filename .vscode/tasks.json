@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Keil: Build",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\build.ps1"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Keil: Flash",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\flash.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Keil: Build + Flash",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Keil: Build",
+        "Keil: Flash"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
