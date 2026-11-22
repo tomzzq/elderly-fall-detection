@@ -175,10 +175,11 @@ IDLE（解除报警）
 
 ### 6.3 TinyML 辅助判断
 
-- 模型文件：`FallDetect_F407/App/fall_model_data.h`
-- 推理代码：`FallDetect_F407/App/ml_fall.c`
-- 模型输出跌倒概率，超过阈值时调用 `FallDetect_ForceAlarm()` 强制报警
-- 模型未就绪时返回 -1，自动使用阈值法
+- 模型参数：`FallDetect_F407/Algorithm/fall_model_data.h`
+- 特征提取：`FallDetect_F407/Algorithm/fall_features.c`
+- 推理代码：`FallDetect_F407/Algorithm/fall_model.c`
+- 模型输出跌倒概率；只有“高概率 + 持续大倾角”同时满足时才强制报警
+- 阈值状态机始终运行，作为本地报警的安全兜底
 
 ---
 
@@ -186,25 +187,19 @@ IDLE（解除报警）
 
 ```
 FallDetect_F407/
-├─ App/            应用层
-│  ├─ fall_detect.c/h     跌倒状态机
-│  ├─ ml_fall.c/h         TinyML 推理
-│  ├─ fall_model_data.h   模型数据
-│  ├─ app_runtime.c/h     主运行逻辑
-│  ├─ base64.c/h          图片 Base64 编码
-│  └─ debug.c/h           调试输出
-├─ Core/           HAL 初始化、中断、时钟
-├─ Drivers/        CMSIS + STM32 HAL
-├─ Hardware/       外设驱动
-│  ├─ MPU6050.c/h
-│  ├─ OLED.c/h
-│  ├─ MyI2C.c/h
-│  ├─ ESP8266.c/h
-│  ├─ MAX30102.c/h（预留）
-│  └─ bsp.c/h
-├─ User/main.c     主程序
-├─ Objects/        编译输出（.axf/.hex，不入库）
-└─ Listings/       编译列表（不入库）
+├─ User/main.c          启动入口
+├─ Board/               时钟、串口、BSP、引脚配置
+├─ Components/          MPU6050、OLED、MAX30102、OV2640
+├─ Communication/       ESP8266 AT 驱动
+├─ Algorithm/           状态机、滑窗特征、模型推理
+├─ Services/Cloud/      MQTT、OneJSON、云服务
+├─ UI/                  OLED 页面
+├─ App/                 业务编排
+├─ Common/              Base64、调试输出
+├─ Core/                HAL 初始化与中断
+├─ Drivers/             CMSIS + STM32 HAL
+├─ Objects/             编译输出（.axf/.hex，不入库）
+└─ Listings/            编译列表（不入库）
 ```
 
 ---
@@ -269,7 +264,7 @@ STM32_Programmer_CLI.exe -c port=SWD mode=UR \
 
 ## 十、OneNET 云平台配置
 
-编辑 `FallDetect_F407/App/onenet_config.h`：
+编辑 `FallDetect_F407/Services/Cloud/onenet_config.h`：
 
 ```c
 #define ONENET_WIFI_SSID       "你的WiFi名称"
@@ -305,7 +300,7 @@ elderly-fall-detection/
 | 烧录失败 | 检查 ST-Link 接线；关闭调试会话后重试 |
 | 蜂鸣器一直响 | 按 KEY1 取消；检查倾角是否长期大于 60° |
 | 云端一直 RETRY | 检查 WiFi 账号密码、OneNET 配置、ESP8266 供电 |
-| 误报较多 | 调整 `fall_detect.c` 中的阈值和确认时间 |
+| 误报较多 | 调整 `Algorithm/fall_config.h` 中的阈值和确认时间 |
 
 ---
 

@@ -340,7 +340,7 @@
               <MiscControls>--cpu Cortex-M4.fp</MiscControls>
               <Define>USE_HAL_DRIVER,STM32F407xx</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Core\Inc;.\Hardware;.\App;.\User;.\Drivers\STM32F4xx_HAL_Driver\Inc;.\Drivers\CMSIS\Device\Include;.\Drivers\CMSIS\Include;.</IncludePath>
+              <IncludePath>.\Core\Inc;.\Board;.\Components;.\Components\Camera;.\Components\Camera\Common;.\Communication;.\Algorithm;.\Common;.\Services\Cloud;.\UI;.\App;.\User;.\Drivers\STM32F4xx_HAL_Driver\Inc;.\Drivers\CMSIS\Device\Include;.\Drivers\CMSIS\Include;.</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -872,32 +872,132 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>Hardware</GroupName>
+          <GroupName>Board</GroupName>
           <Files>
+            <File>
+              <FileName>board.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Board\board.c</FilePath>
+            </File>
             <File>
               <FileName>bsp.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Hardware\bsp.c</FilePath>
+              <FilePath>.\Board\bsp.c</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Components</GroupName>
+          <Files>
             <File>
               <FileName>MyI2C.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Hardware\MyI2C.c</FilePath>
+              <FilePath>.\Components\MyI2C.c</FilePath>
             </File>
             <File>
               <FileName>MPU6050.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Hardware\MPU6050.c</FilePath>
+              <FilePath>.\Components\MPU6050.c</FilePath>
             </File>
             <File>
               <FileName>MAX30102.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Hardware\MAX30102.c</FilePath>
+              <FilePath>.\Components\MAX30102.c</FilePath>
             </File>
             <File>
               <FileName>OLED.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Hardware\OLED.c</FilePath>
+              <FilePath>.\Components\OLED.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Communication</GroupName>
+          <Files>
+            <File>
+              <FileName>ESP8266.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Communication\ESP8266.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Camera</GroupName>
+          <Files>
+            <File>
+              <FileName>cam2640.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Components\Camera\cam2640.c</FilePath>
+            </File>
+            <File>
+              <FileName>ov2640.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Components\Camera\ov2640.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Algorithm</GroupName>
+          <Files>
+            <File>
+              <FileName>fall_detect.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Algorithm\fall_detect.c</FilePath>
+            </File>
+            <File>
+              <FileName>fall_features.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Algorithm\fall_features.c</FilePath>
+            </File>
+            <File>
+              <FileName>fall_model.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Algorithm\fall_model.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Common</GroupName>
+          <Files>
+            <File>
+              <FileName>debug.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Common\debug.c</FilePath>
+            </File>
+            <File>
+              <FileName>base64.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Common\base64.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Cloud</GroupName>
+          <Files>
+            <File>
+              <FileName>mini_mqtt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Services\Cloud\mini_mqtt.c</FilePath>
+            </File>
+            <File>
+              <FileName>onenet.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Services\Cloud\onenet.c</FilePath>
+            </File>
+            <File>
+              <FileName>cloud_service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Services\Cloud\cloud_service.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>UI</GroupName>
+          <Files>
+            <File>
+              <FileName>app_ui.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\UI\app_ui.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -905,14 +1005,9 @@
           <GroupName>App</GroupName>
           <Files>
             <File>
-              <FileName>fall_detect.c</FileName>
+              <FileName>app_runtime.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\App\fall_detect.c</FilePath>
-            </File>
-            <File>
-              <FileName>debug.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\debug.c</FilePath>
+              <FilePath>.\App\app_runtime.c</FilePath>
             </File>
           </Files>
         </Group>
